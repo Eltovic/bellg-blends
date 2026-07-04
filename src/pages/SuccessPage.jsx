@@ -117,14 +117,17 @@ const SuccessPage = () => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  {sessionId && (
+                    <Link to={`/order/${sessionId}`}>
+                      <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200 active:scale-[0.98]">
+                        <Package className="w-4 h-4 mr-2" />
+                        Track Your Order
+                      </Button>
+                    </Link>
+                  )}
                   <Link to="/shop">
                     <Button size="lg" variant="outline" className="transition-all duration-200 active:scale-[0.98]">
                       Continue shopping
-                    </Button>
-                  </Link>
-                  <Link to="/">
-                    <Button size="lg" className="transition-all duration-200 active:scale-[0.98]">
-                      Back to home
                     </Button>
                   </Link>
                 </div>

@@ -67,7 +67,7 @@ const ShopPage = () => {
                 The Botanical Collection
               </h1>
               <p className="text-background/70 text-lg max-w-xl mx-auto">
-                Carefully crafted herbal blends and bath rituals — small batch, hand blended, made with love.
+                Carefully crafted herbal blends and bath soaks — small batch, hand blended, made with love.
               </p>
             </div>
           </div>

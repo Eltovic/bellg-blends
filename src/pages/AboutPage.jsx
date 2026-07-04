@@ -35,7 +35,7 @@ const AboutPage = () => {
     <>
       <Helmet>
         <title>About Us — Bell G Blends</title>
-        <meta name="description" content="Learn the story behind Bell G Blends — handcrafted herbal teas and bath rituals made with love in Overland Park, KS." />
+        <meta name="description" content="Learn the story behind Bell G Blends — handcrafted herbal teas and bath blends made with love in Overland Park, KS." />
       </Helmet>
 
       <div className="min-h-screen flex flex-col bg-background">
@@ -52,7 +52,7 @@ const AboutPage = () => {
                 Crafted for Balance, Beauty & Body Wellness
               </h1>
               <p className="text-background/70 text-lg max-w-xl mx-auto">
-                Bell G Blends was born from a simple belief — your body deserves intentional care, and daily rituals can be the most powerful form of self-love.
+                Bell G Blends was born from a simple belief — your body deserves intentional care, and daily routines can be the most powerful form of self-love.
               </p>
             </div>
           </section>
@@ -67,7 +67,7 @@ const AboutPage = () => {
                   viewport={{ once: true }}
                 >
                   <p className="text-accent font-semibold uppercase tracking-widest text-sm mb-4">Why We Started</p>
-                  <h2 className="text-4xl font-bold font-serif text-primary mb-6">A Ritual for Every Body</h2>
+                  <h2 className="text-4xl font-bold font-serif text-primary mb-6">A Routine for Every Body</h2>
                   <p className="text-lg text-muted-foreground leading-relaxed mb-4">
                     Bell G Blends started as a personal wellness journey — a search for natural, effective ways to support the body without harsh chemicals or synthetic additives.
                   </p>
@@ -93,7 +93,7 @@ const AboutPage = () => {
                 >
                   {[
                     { emoji: '🌿', label: 'Natural Botanicals', sub: '100% plant-based' },
-                    { emoji: '🛁', label: 'Bath Rituals', sub: 'Soak & restore' },
+                    { emoji: '🛁', label: 'Bath Soaks', sub: 'Soak & restore' },
                     { emoji: '🍵', label: 'Herbal Teas', sub: 'Sip with purpose' },
                     { emoji: '🎁', label: 'Curated Kits', sub: 'Perfect for gifting' },
                   ].map((item, i) => (
@@ -145,7 +145,7 @@ const AboutPage = () => {
                 {[
                   { icon: <MapPin className="w-5 h-5 text-accent" />, label: 'Location', value: '12641 Antioch Road Suite #1067\nOverland Park, KS 66213' },
                   { icon: <Phone className="w-5 h-5 text-accent" />, label: 'Phone', value: '913-202-8188', href: 'tel:9132028188' },
-                  { icon: <Mail className="w-5 h-5 text-accent" />, label: 'Email', value: 'eastwaresolutions@gmail.com', href: 'mailto:eastwaresolutions@gmail.com' },
+                  { icon: <Mail className="w-5 h-5 text-accent" />, label: 'Email', value: 'support@bellgblends.com', href: 'mailto:support@bellgblends.com' },
                   { icon: <Instagram className="w-5 h-5 text-accent" />, label: 'Instagram', value: '@bellgblends', href: 'https://instagram.com/bellgblends' },
                 ].map((c) => (
                   <div key={c.label} className="bg-primary/5 border border-primary/10 rounded-xl p-4 flex items-start gap-4">

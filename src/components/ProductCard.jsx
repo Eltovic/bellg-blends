@@ -1,12 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '@/hooks/useCart';
+import { useStock } from '@/hooks/useStock';
 import { toast } from 'sonner';
 import { ShoppingCart, Check } from 'lucide-react';
 
 const ProductCard = ({ product }) => {
   const { addItem } = useCart();
+  const { isOutOfStock } = useStock();
   const [added, setAdded] = React.useState(false);
+
+  const allSizesOut = product.prices
+    ? isOutOfStock(product.id, 'small') && isOutOfStock(product.id, 'large')
+    : isOutOfStock(product.id);
 
   // Determine display price
   const displayPrice = product.price
@@ -78,10 +84,19 @@ const ProductCard = ({ product }) => {
         )}
 
         {/* Savings badge for bundles */}
-        {product.savings && (
+        {product.savings && !allSizesOut && (
           <div className="absolute bottom-3 left-3">
             <span className="bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
               Save ${product.savings}
+            </span>
+          </div>
+        )}
+
+        {/* Sold out overlay */}
+        {allSizesOut && (
+          <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
+            <span className="bg-white text-primary font-bold text-sm px-4 py-2 rounded-full shadow-lg">
+              Sold Out
             </span>
           </div>
         )}
@@ -139,17 +154,23 @@ const ProductCard = ({ product }) => {
               <p className="text-xs text-muted-foreground">Large: ${product.prices.large}</p>
             )}
           </div>
-          <button
-            onClick={handleAddToCart}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-              added
-                ? 'bg-green-500 text-white scale-95'
-                : 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground hover:scale-105'
-            }`}
-          >
-            {added ? <Check className="w-4 h-4" /> : <ShoppingCart className="w-4 h-4" />}
-            {added ? 'Added!' : 'Add'}
-          </button>
+          {allSizesOut ? (
+            <span className="px-4 py-2 rounded-full text-sm font-semibold bg-muted text-muted-foreground">
+              Sold Out
+            </span>
+          ) : (
+            <button
+              onClick={handleAddToCart}
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+                added
+                  ? 'bg-green-500 text-white scale-95'
+                  : 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground hover:scale-105'
+              }`}
+            >
+              {added ? <Check className="w-4 h-4" /> : <ShoppingCart className="w-4 h-4" />}
+              {added ? 'Added!' : 'Add'}
+            </button>
+          )}
         </div>
       </div>
     </Link>

@@ -1,6 +1,25 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { products } from '@/data/products';
 
 export const CartContext = createContext();
+
+const refreshCartPriceIds = (cartItems) => {
+  return cartItems.map(item => {
+    const baseId = item.id?.replace(/-small$|-large$/, '').replace(/-[^-]+-[^-]+$/, '');
+    const product = products.find(p => p.id === baseId);
+    if (!product) return item;
+    const isSmall = item.id?.endsWith('-small');
+    const isLarge = item.id?.endsWith('-large');
+    if (product.stripePrices) {
+      const size = isLarge ? 'large' : 'small';
+      return { ...item, stripePriceId: product.stripePrices[size] };
+    }
+    if (product.stripePriceId) {
+      return { ...item, stripePriceId: product.stripePriceId };
+    }
+    return item;
+  });
+};
 
 export const CartProvider = ({ children }) => {
   const [items, setItems] = useState([]);
@@ -10,7 +29,8 @@ export const CartProvider = ({ children }) => {
     if (savedCart) {
       try {
         const parsed = JSON.parse(savedCart);
-        setItems(parsed.items || []);
+        const refreshed = refreshCartPriceIds(parsed.items || []);
+        setItems(refreshed);
       } catch (e) {
         console.error('Failed to parse cart from localStorage', e);
       }

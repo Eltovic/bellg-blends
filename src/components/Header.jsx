@@ -1,19 +1,28 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingCart, Menu, X } from 'lucide-react';
+import { ShoppingCart, Menu, X, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/hooks/useCart';
+import { supabase } from '@/lib/supabase';
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const { itemCount } = useCart();
   const location = useLocation();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => setUser(session?.user || null));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => setUser(session?.user || null));
+    return () => subscription.unsubscribe();
+  }, []);
 
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/shop', label: 'Shop' },
     { to: '/about', label: 'About' },
+    { to: '/blog', label: 'Blog', external: true },
     { to: '/contact', label: 'Contact' }
   ];
 
@@ -36,7 +45,15 @@ const Header = () => {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map(link => (
+            {navLinks.map(link => link.external ? (
+              <a
+                key={link.to}
+                href={link.to}
+                className="text-sm font-medium transition-colors duration-200 text-foreground hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ) : (
               <Link
                 key={link.to}
                 to={link.to}
@@ -49,7 +66,12 @@ const Header = () => {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-2">
+            <Link to={user ? '/account' : '/login'}>
+              <Button variant="ghost" size="icon" className="text-primary hover:text-accent hover:bg-accent/10">
+                <User className="w-5 h-5" />
+              </Button>
+            </Link>
             <Link to="/cart" className="relative">
               <Button variant="ghost" size="icon" className="relative text-primary hover:text-accent hover:bg-accent/10">
                 <ShoppingCart className="w-5 h-5" />
@@ -75,7 +97,15 @@ const Header = () => {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-background">
           <nav className="px-4 py-4 space-y-3">
-            {navLinks.map(link => (
+            {navLinks.map(link => link.external ? (
+              <a
+                key={link.to}
+                href={link.to}
+                className="block py-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+              >
+                {link.label}
+              </a>
+            ) : (
               <Link
                 key={link.to}
                 to={link.to}
@@ -87,6 +117,13 @@ const Header = () => {
                 {link.label}
               </Link>
             ))}
+            <Link
+              to={user ? '/account' : '/login'}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+            >
+              {user ? 'My Account' : 'Sign In'}
+            </Link>
             <Link
               to="/cart"
               onClick={() => setMobileMenuOpen(false)}

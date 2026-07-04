@@ -1,15 +1,61 @@
 {
-  "sb-clear-it-out": { "product": "prod_Ug8FC7GX2UjNMv", "small": "price_1TglyZL3DTIZmvflUbQn1rkv", "large": "price_1TglyZL3DTIZmvflug4lnVLm" },
-  "sb-cooling-bloom": { "product": "prod_Ug8Fu7zDz8Qpef", "small": "price_1TglyaL3DTIZmvfl2bKx2Y0u", "large": "price_1TglyaL3DTIZmvflowXjeDnw" },
-  "sb-slim-balance": { "product": "prod_Ug8FYupyimNxjV", "small": "price_1TglybL3DTIZmvflJDZMGSYL", "large": "price_1TglybL3DTIZmvflBcVKCAsS" },
-  "bs-moonlit-bloom": { "product": "prod_Ug8FG3wjQOsJ9Q", "small": "price_1TglycL3DTIZmvflBeFeNdfq", "large": "price_1TglycL3DTIZmvfl5NpdJqva" },
-  "bs-melt-mode": { "product": "prod_Ug8FVUE8NrY9hJ", "small": "price_1TglydL3DTIZmvflazWsRZEj", "large": "price_1TglydL3DTIZmvflAEygaGok" },
-  "bs-velvet-petal": { "product": "prod_Ug8Fuq9dYhP70z", "small": "price_1TglyeL3DTIZmvflTPihSGaT", "large": "price_1TglyeL3DTIZmvfl7PZNtsEz" },
-  "kit-tea-lover": { "product": "prod_Ug8FU1KKl8UoPR", "price": "price_1TglyfL3DTIZmvflmpvbd5kf" },
-  "kit-bath-ritual": { "product": "prod_Ug8FFihrKaXR5B", "price": "price_1TglygL3DTIZmvfl5bYvgFts" },
-  "kit-ritual-reset": { "product": "prod_Ug8FmWVX8GXWWt", "price": "price_1TglyhL3DTIZmvflcgWNeIwL" },
-  "bundle-sampler": { "product": "prod_Ug8F7NyvcbAg4u", "price": "price_1TglyhL3DTIZmvfliRv660CY" },
-  "bundle-two-large": { "product": "prod_Ug8FJFxWOvLpwW", "price": "price_1TglyiL3DTIZmvflcMak7GUa" },
-  "bundle-all-kits": { "product": "prod_Ug8FiHaMZfs7Jq", "price": "price_1TglyjL3DTIZmvflhiJGQKzB" },
+  "sb-clear-it-out": {
+    "product": "prod_UmMGPKqBvNhGY2",
+    "small": "price_1TmnYOAB4tcz9P4MbPHrMSAm",
+    "large": "price_1TmnYPAB4tcz9P4MtxEZNJyy"
+  },
+  "sb-cooling-bloom": {
+    "product": "prod_UmMGwkvpzf4PJ5",
+    "small": "price_1TmnYPAB4tcz9P4MwmaxtFAk",
+    "large": "price_1TmnYPAB4tcz9P4ME6AZalzq"
+  },
+  "sb-slim-balance": {
+    "product": "prod_UmMGIF2BkqgLUy",
+    "small": "price_1TmnYQAB4tcz9P4MRWKfD0Ni",
+    "large": "price_1TmnYQAB4tcz9P4MgC01klFI"
+  },
+  "bs-moonlit-bloom": {
+    "product": "prod_UmMGGWhPn4MWkK",
+    "small": "price_1TmnYQAB4tcz9P4MBS2rqipK",
+    "large": "price_1TmnYRAB4tcz9P4MkVX1hy4b"
+  },
+  "bs-melt-mode": {
+    "product": "prod_UmMG5duyLbKvt1",
+    "small": "price_1TmnYRAB4tcz9P4Mz5S8uY8P",
+    "large": "price_1TmnYRAB4tcz9P4MuhlfVmBd"
+  },
+  "bs-velvet-petal": {
+    "product": "prod_UmMGOxzrEXUeD9",
+    "small": "price_1TmnYSAB4tcz9P4MrO1RPFl6",
+    "large": "price_1TmnYSAB4tcz9P4MkANFGlff"
+  },
+  "kit-tea-lover": {
+    "product": "prod_UmMH79qnOGcgjN",
+    "price": "price_1TmnYTAB4tcz9P4MGYtTVZYN"
+  },
+  "kit-bath-ritual": {
+    "product": "prod_UmMH2gnjxVD7OG",
+    "price": "price_1TmnYTAB4tcz9P4MLjR5MMPk"
+  },
+  "kit-ritual-reset": {
+    "product": "prod_UmMHvgMZKOvMPw",
+    "price": "price_1TmnYUAB4tcz9P4MEehuSdRt"
+  },
+  "bundle-sampler": {
+    "product": "prod_UmMHuqAhxA5pYI",
+    "price": "price_1TmnYUAB4tcz9P4M3oWJXqQN"
+  },
+  "bundle-two-large": {
+    "product": "prod_UmMH2PZKkbYBmi",
+    "price": "price_1TmnYVAB4tcz9P4MUnBNyReo"
+  },
+  "bundle-all-kits": {
+    "product": "prod_UmMHcBDJ7A55WE",
+    "price": "price_1TmnYVAB4tcz9P4MxYc1ISww"
+  },
+  "_shipping": {
+    "Standard Shipping": "shr_1TmnYVAB4tcz9P4MBKIDlMZi",
+    "Free Shipping": "shr_1TmnYVAB4tcz9P4Mw6g8hGun"
+  },
   "_end": null
 }

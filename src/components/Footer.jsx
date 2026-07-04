@@ -17,7 +17,7 @@ const Footer = () => {
               <p className="text-xl font-bold font-serif text-background m-0">Bell G Blends</p>
             </div>
             <p className="text-sm leading-relaxed text-primary-foreground/90">
-              Sip. Soak. Slow Down. Premium handcrafted herbal teas and bath rituals crafted for real wellness outcomes.
+              Sip. Soak. Slow Down. Premium handcrafted herbal teas and bath blends crafted for real wellness outcomes.
             </p>
             <div className="flex space-x-4">
               <a href="https://instagram.com/bellgblends" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-background transition-colors" aria-label="Instagram">
@@ -31,6 +31,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-primary-foreground/90">
               <li><Link to="/shop" className="hover:text-accent transition-colors">Shop Blends</Link></li>
               <li><Link to="/about" className="hover:text-accent transition-colors">Our Philosophy</Link></li>
+              <li><a href="/blog" className="hover:text-accent transition-colors">Wellness Blog</a></li>
               <li><Link to="/contact" className="hover:text-accent transition-colors">Contact Us</Link></li>
               <li><Link to="/faq" className="hover:text-accent transition-colors">FAQ</Link></li>
             </ul>
@@ -49,7 +50,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-accent flex-shrink-0" />
-                <a href="mailto:eastwaresolutions@gmail.com" className="hover:text-accent transition-colors">eastwaresolutions@gmail.com</a>
+                <a href="mailto:support@bellgblends.com" className="hover:text-accent transition-colors">support@bellgblends.com</a>
               </li>
             </ul>
           </div>

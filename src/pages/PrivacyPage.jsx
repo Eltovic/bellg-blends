@@ -64,8 +64,8 @@ const PrivacyPage = () => {
                 <p>
                   You can unsubscribe from marketing emails at any time using the link in any email we send. To
                   request access to, correction of, or deletion of your personal information, contact us at{' '}
-                  <a href="mailto:eastwaresolutions@gmail.com" className="text-primary font-semibold hover:underline">
-                    eastwaresolutions@gmail.com
+                  <a href="mailto:support@bellgblends.com" className="text-primary font-semibold hover:underline">
+                    support@bellgblends.com
                   </a>.
                 </p>
               </section>
@@ -74,8 +74,8 @@ const PrivacyPage = () => {
                 <h2 className="text-2xl font-bold font-serif text-primary mb-3">Contact Us</h2>
                 <p>
                   If you have questions about this Privacy Policy, please reach out to us at{' '}
-                  <a href="mailto:eastwaresolutions@gmail.com" className="text-primary font-semibold hover:underline">
-                    eastwaresolutions@gmail.com
+                  <a href="mailto:support@bellgblends.com" className="text-primary font-semibold hover:underline">
+                    support@bellgblends.com
                   </a>{' '}
                   or 913-202-8188.
                 </p>

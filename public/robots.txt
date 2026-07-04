@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/login
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /order
+Disallow: /reset-password
+Disallow: /success
+Disallow: /cancel
+
+Sitemap: https://bellgblends.com/sitemap.xml
+Sitemap: https://blog.bellgblends.com/sitemap.xml

@@ -45,8 +45,8 @@ const TermsPage = () => {
                 <p>
                   We offer a 30-day satisfaction guarantee on unopened products. If you're not satisfied with your
                   purchase, contact us at{' '}
-                  <a href="mailto:eastwaresolutions@gmail.com" className="text-primary font-semibold hover:underline">
-                    eastwaresolutions@gmail.com
+                  <a href="mailto:support@bellgblends.com" className="text-primary font-semibold hover:underline">
+                    support@bellgblends.com
                   </a>{' '}
                   to arrange a return or refund.
                 </p>
@@ -75,8 +75,8 @@ const TermsPage = () => {
                 <h2 className="text-2xl font-bold font-serif text-primary mb-3">Contact Us</h2>
                 <p>
                   Questions about these Terms? Reach us at{' '}
-                  <a href="mailto:eastwaresolutions@gmail.com" className="text-primary font-semibold hover:underline">
-                    eastwaresolutions@gmail.com
+                  <a href="mailto:support@bellgblends.com" className="text-primary font-semibold hover:underline">
+                    support@bellgblends.com
                   </a>{' '}
                   or 913-202-8188.
                 </p>

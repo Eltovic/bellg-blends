@@ -8,7 +8,6 @@ import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import AboutPage from './pages/AboutPage';
-import BlogPage from './pages/BlogPage';
 import FAQPage from './pages/FAQPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -16,6 +15,12 @@ import SuccessPage from './pages/SuccessPage';
 import CancelPage from './pages/CancelPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import OrderStatusPage from './pages/OrderStatusPage';
+import AdminLoginPage from './pages/AdminLoginPage';
+import AdminPage from './pages/AdminPage';
+import LoginPage from './pages/LoginPage';
+import AccountPage from './pages/AccountPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
@@ -29,16 +34,15 @@ function App() {
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/product/:id" element={<ProductDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/blog" element={<BlogPage />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/contact" element={
             <div className="min-h-screen flex flex-col bg-background">
               <Header />
               <main className="flex-1 flex flex-col items-center justify-center p-8 text-center max-w-2xl mx-auto">
                 <h1 className="text-4xl font-serif font-bold text-primary mb-6">Contact Us</h1>
-                <p className="text-lg text-muted-foreground mb-8">We would love to hear from you. Please reach out with any questions about our blends or rituals.</p>
+                <p className="text-lg text-muted-foreground mb-8">We would love to hear from you. Please reach out with any questions about our blends or products.</p>
                 <div className="bg-card p-8 rounded-2xl border shadow-sm w-full space-y-4">
-                  <p><strong>Email:</strong> eastwaresolutions@gmail.com</p>
+                  <p><strong>Email:</strong> support@bellgblends.com</p>
                   <p><strong>Phone:</strong> 913-202-8188</p>
                   <p><strong>Address:</strong> 12641 Antioch Rd Suite #1067<br/>Overland Park, KS 66213</p>
                 </div>
@@ -46,6 +50,12 @@ function App() {
               <Footer />
             </div>
           } />
+          <Route path="/order/:sessionId" element={<OrderStatusPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/success" element={<SuccessPage />} />

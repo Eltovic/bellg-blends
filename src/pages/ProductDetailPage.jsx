@@ -1,13 +1,15 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams, Link } from 'react-router-dom';
-import { ShoppingCart, ArrowLeft, Droplets, Sparkles, Plus, AlertTriangle, Leaf, Coffee } from 'lucide-react';
+import { ShoppingCart, ArrowLeft, Droplets, Sparkles, Plus, AlertTriangle, Leaf, Coffee, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useCart } from '@/hooks/useCart';
+import { useStock } from '@/hooks/useStock';
 import { getProductById, getProductsByCategory } from '@/data/products';
+import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 
 const ProductDetailPage = () => {
@@ -16,10 +18,22 @@ const ProductDetailPage = () => {
   const hasSizes = !!product?.prices;
   const [size, setSize] = useState('small');
   const [quantity, setQuantity] = useState(1);
+  const [userEmail, setUserEmail] = useState(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user?.email) setUserEmail(session.user.email);
+    });
+  }, []);
   const [selectedBlends, setSelectedBlends] = useState(
     () => product?.blendChoices?.map((c) => getProductsByCategory(c.category)[0]?.name) || []
   );
+  const [subscribe, setSubscribe] = useState(false);
+  const [subLoading, setSubLoading] = useState(false);
   const { addItem } = useCart();
+  const { isOutOfStock } = useStock();
+  const soldOut = hasSizes ? isOutOfStock(id, size) : isOutOfStock(id);
+  const isSubscribable = product?.category === 'Signature Blends' || product?.category === 'Bath & Soak Blends';
 
   if (!product) {
     return (
@@ -66,6 +80,30 @@ const ProductDetailPage = () => {
 
     addItem(cartItem, quantity);
     toast.success(`${quantity}x ${cartItem.name} added to cart`);
+  };
+
+  const handleSubscribe = async () => {
+    setSubLoading(true);
+    try {
+      const response = await fetch('/api/create-subscription-checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productName: `${product.name}${hasSizes ? ` (${size === 'small' ? 'Small' : 'Large'})` : ''}`,
+          unitPrice,
+          quantity,
+          customerEmail: userEmail,
+          successUrl: `${window.location.origin}/success?session_id={CHECKOUT_SESSION_ID}`,
+          cancelUrl: window.location.href,
+        }),
+      });
+      const data = await response.json();
+      if (data.url) window.location.href = data.url;
+      else toast.error('Failed to start subscription checkout');
+    } catch {
+      toast.error('Something went wrong');
+    }
+    setSubLoading(false);
   };
 
   return (
@@ -206,6 +244,35 @@ const ProductDetailPage = () => {
                   </div>
                 )}
 
+                {/* Subscribe & Save */}
+                {isSubscribable && !soldOut && (
+                  <div className="mb-8">
+                    <div className="flex gap-3">
+                      <button
+                        onClick={() => setSubscribe(false)}
+                        className={`flex-1 px-4 py-3 rounded-xl border-2 text-sm font-semibold transition-colors text-left ${
+                          !subscribe ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'
+                        }`}
+                      >
+                        <span className="block text-foreground">One-time purchase</span>
+                        <span className="text-primary font-bold">${unitPrice.toFixed(2)}</span>
+                      </button>
+                      <button
+                        onClick={() => setSubscribe(true)}
+                        className={`flex-1 px-4 py-3 rounded-xl border-2 text-sm font-semibold transition-colors text-left relative ${
+                          subscribe ? 'border-accent bg-accent/5' : 'border-border hover:border-accent/30'
+                        }`}
+                      >
+                        <span className="absolute -top-2.5 right-3 bg-accent text-accent-foreground text-xs font-bold px-2 py-0.5 rounded-full">Save 10%</span>
+                        <span className="flex items-center gap-1.5 text-foreground">
+                          <RefreshCw className="w-3.5 h-3.5" /> Subscribe & Save
+                        </span>
+                        <span className="text-accent font-bold">${(unitPrice * 0.9).toFixed(2)}<span className="font-normal text-muted-foreground text-xs"> /month</span></span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                   <div className="flex items-center border-2 border-border rounded-full h-14 w-full sm:w-36 bg-background">
                     <button
@@ -225,13 +292,29 @@ const ProductDetailPage = () => {
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
-                  <Button
-                    onClick={handleAddToCart}
-                    className="w-full flex-1 h-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg shadow-xl shadow-primary/20 transition-all duration-300 active:scale-[0.98]"
-                  >
-                    <ShoppingCart className="w-5 h-5 mr-3" />
-                    Add to Cart
-                  </Button>
+                  {subscribe ? (
+                    <Button
+                      onClick={handleSubscribe}
+                      disabled={soldOut || subLoading}
+                      className="w-full flex-1 h-14 rounded-full text-lg shadow-xl transition-all duration-300 active:scale-[0.98] bg-accent hover:bg-accent/90 text-accent-foreground shadow-accent/20"
+                    >
+                      <RefreshCw className={`w-5 h-5 mr-3 ${subLoading ? 'animate-spin' : ''}`} />
+                      {subLoading ? 'Setting up...' : `Subscribe — $${(unitPrice * 0.9 * quantity).toFixed(2)}/mo`}
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={handleAddToCart}
+                      disabled={soldOut}
+                      className={`w-full flex-1 h-14 rounded-full text-lg shadow-xl transition-all duration-300 active:scale-[0.98] ${
+                        soldOut
+                          ? 'bg-muted text-muted-foreground cursor-not-allowed shadow-none'
+                          : 'bg-primary hover:bg-primary/90 text-primary-foreground shadow-primary/20'
+                      }`}
+                    >
+                      <ShoppingCart className="w-5 h-5 mr-3" />
+                      {soldOut ? 'Sold Out' : 'Add to Cart'}
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
@@ -302,7 +385,7 @@ const ProductDetailPage = () => {
                   <div>
                     <p className="font-semibold text-primary mb-1">Hand Blended</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Crafted in small batches to ensure the highest quality and freshness for your wellness ritual.
+                      Crafted in small batches to ensure the highest quality and freshness for your wellness routine.
                     </p>
                   </div>
                 </div>

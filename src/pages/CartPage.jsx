@@ -68,18 +68,26 @@ const CartPage = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-4">
                 {items.map(item => (
-                  <div key={item.id} className="bg-card border border-border rounded-xl p-6 flex items-center space-x-6">
-                    <img
-                      src={item.image_url || 'https://images.unsplash.com/photo-1610740654950-070baeb919ee'}
-                      alt={item.name}
-                      className="w-24 h-24 object-cover rounded-lg"
-                    />
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-lg mb-1">{item.name}</h3>
-                      <p className="text-sm text-muted-foreground mb-2">{item.category}</p>
-                      <p className="font-bold text-primary">${item.price.toFixed(2)}</p>
+                  <div key={item.id} className="bg-card border border-border rounded-xl p-4 sm:p-6">
+                    <div className="flex items-center space-x-4 sm:space-x-6">
+                      <img
+                        src={item.image_url || 'https://images.unsplash.com/photo-1610740654950-070baeb919ee'}
+                        alt={item.name}
+                        className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-lg flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-base sm:text-lg mb-1 truncate">{item.name}</h3>
+                        <p className="text-sm text-muted-foreground mb-1">{item.category}</p>
+                        <p className="font-bold text-primary">${item.price.toFixed(2)}</p>
+                      </div>
+                      <button
+                        onClick={() => removeItem(item.id)}
+                        className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors flex-shrink-0 hidden sm:block"
+                      >
+                        <Trash2 className="w-5 h-5" />
+                      </button>
                     </div>
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/50 sm:ml-[calc(5rem+1.5rem)]">
                       <div className="flex items-center border border-border rounded-lg">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
@@ -87,7 +95,7 @@ const CartPage = () => {
                         >
                           <Minus className="w-4 h-4" />
                         </button>
-                        <span className="px-4 py-2 border-x border-border min-w-[3rem] text-center">
+                        <span className="px-3 sm:px-4 py-2 border-x border-border min-w-[2.5rem] text-center">
                           {item.quantity}
                         </span>
                         <button
@@ -99,7 +107,7 @@ const CartPage = () => {
                       </div>
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
+                        className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors sm:hidden"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>

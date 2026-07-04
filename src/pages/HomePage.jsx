@@ -19,7 +19,7 @@ const categoryShowcase = [
   },
   {
     title: 'Bath & Soak Blends',
-    subtitle: 'Your body deserves a ritual.',
+    subtitle: 'Your body deserves this.',
     description: 'Mineral-rich soaks and floral bath teas for deep rest and radiant skin.',
     icon: '🛁',
     color: 'bg-violet-800',
@@ -35,16 +35,16 @@ const categoryShowcase = [
   },
 ];
 
-const ritualSteps = [
+const routineSteps = [
   { step: '01', title: 'Choose Your Blend', body: 'Browse our signature herbal teas or bath soaks. Each blend is crafted for a specific wellness need.', icon: '🌿' },
   { step: '02', title: 'Brew or Draw', body: 'Steep your tea for 5–10 minutes or add a scoop of soak to warm bathwater and let the botanicals work.', icon: '💧' },
   { step: '03', title: 'Slow Down & Restore', body: 'Sip mindfully. Soak deeply. Let your body absorb the goodness of every carefully chosen ingredient.', icon: '🌙' },
 ];
 
 const testimonials = [
-  { name: 'Jasmine R.', text: 'The Cooling Bloom tea is my everyday ritual now. I feel so much more balanced since I started drinking it.', stars: 5 },
+  { name: 'Jasmine R.', text: 'The Cooling Bloom tea is my everyday routine now. I feel so much more balanced since I started drinking it.', stars: 5 },
   { name: 'Tamara W.', text: "Melt Mode Mineral Soak after a long day? Life-changing. My muscles thank me every time.", stars: 5 },
-  { name: 'Keisha M.', text: "The Ritual Reset Kit was the perfect self-care gift. Everything was thoughtfully packaged and the quality is incredible.", stars: 5 },
+  { name: 'Keisha M.', text: "The Sip & Soak Gift Set was the perfect self-care gift. Everything was thoughtfully packaged and the quality is incredible.", stars: 5 },
 ];
 
 const ProductShowcaseCard = ({ product, index }) => {
@@ -99,7 +99,7 @@ const HomePage = () => {
     <>
       <Helmet>
         <title>Bell G Blends | Sip. Soak. Slow Down.</title>
-        <meta name="description" content="Handcrafted herbal tea and bath rituals. Small batch, hand blended, and made with love in Overland Park, KS." />
+        <meta name="description" content="Handcrafted herbal tea and bath blends. Small batch, hand blended, and made with love in Overland Park, KS." />
       </Helmet>
 
       <div className="min-h-screen flex flex-col bg-background">
@@ -147,7 +147,7 @@ const HomePage = () => {
                   </h1>
 
                   <p className="text-lg md:text-xl text-background/80 leading-relaxed mb-10 max-w-md font-light">
-                    Handcrafted herbal teas and bath rituals designed to support your body's natural balance — one ritual at a time.
+                    Handcrafted herbal teas and bath blends designed to support your body's natural balance — one blend at a time.
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-4">
@@ -215,7 +215,7 @@ const HomePage = () => {
           {/* ── BRAND STRIP ──────────────────────────────────────────────── */}
           <div className="bg-accent py-4 overflow-hidden">
             <div className="flex animate-marquee whitespace-nowrap">
-              {Array(6).fill(['🌿 Small Batch', '✦ Hand Blended', '🌸 Made with Love', '✦ Natural Botanicals', '🛁 Bath Rituals', '✦ Overland Park, KS']).flat().map((item, i) => (
+              {Array(6).fill(['🌿 Small Batch', '✦ Hand Blended', '🌸 Made with Love', '✦ Natural Botanicals', '🛁 Bath Soaks', '✦ Overland Park, KS']).flat().map((item, i) => (
                 <span key={i} className="text-accent-foreground text-sm font-semibold tracking-wider mx-6">{item}</span>
               ))}
             </div>
@@ -239,7 +239,7 @@ const HomePage = () => {
                   viewport={{ once: true }}
                   className="text-4xl md:text-5xl font-bold font-serif text-primary mb-4"
                 >
-                  Discover the Rituals
+                  Discover the Collection
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0 }}
@@ -273,11 +273,11 @@ const HomePage = () => {
           <section className="py-24 bg-muted/40 border-y border-border/50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16">
-                <p className="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Your Ritual</p>
+                <p className="text-accent font-semibold uppercase tracking-widest text-sm mb-3">Your Routine</p>
                 <h2 className="text-4xl md:text-5xl font-bold font-serif text-primary">How It Works</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {ritualSteps.map((step, i) => (
+                {routineSteps.map((step, i) => (
                   <motion.div
                     key={step.step}
                     initial={{ opacity: 0, y: 20 }}
@@ -317,7 +317,7 @@ const HomePage = () => {
                     At Bell G Blends, we believe true wellness comes from honoring your body's need to rest and restore. Every blend is thoughtfully crafted using premium natural botanicals — no artificial additives, no shortcuts.
                   </p>
                   <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                    Whether you're sipping our signature herbal infusions or soaking in our mineral-rich bath blends, our mission is simple: give you the tools to build meaningful daily rituals that work.
+                    Whether you're sipping our signature herbal infusions or soaking in our mineral-rich bath blends, our mission is simple: give you the tools to build meaningful daily routines that work.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                     {[
@@ -360,7 +360,7 @@ const HomePage = () => {
                       </div>
                     ))}
                   </div>
-                  <div className="absolute -bottom-4 -right-4 bg-accent text-accent-foreground rounded-2xl p-4 shadow-xl">
+                  <div className="absolute -bottom-4 -right-4 bg-accent text-accent-foreground rounded-2xl p-4 shadow-xl hidden sm:block">
                     <ShieldCheck className="w-8 h-8 mb-1" />
                     <p className="text-xs font-bold">100% Natural</p>
                   </div>
@@ -407,7 +407,7 @@ const HomePage = () => {
               >
                 <span className="text-5xl mb-4 block">🌿</span>
                 <h2 className="text-4xl md:text-5xl font-bold font-serif text-primary mb-4">
-                  Ready to Start Your Ritual?
+                  Ready to Start Your Routine?
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8">
                   Every blend is small batch, hand crafted, and made with love in Overland Park, KS.
